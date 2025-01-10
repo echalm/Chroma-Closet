@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">CameraXDemo</string>
+    <string name="detected_color">Detected Color</string>
+    <string name="detected_color_unknown">Detected Color: Unknown</string>
+</resources>
