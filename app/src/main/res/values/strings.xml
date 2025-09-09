@@ -2,4 +2,11 @@
     <string name="app_name">CameraXDemo</string>
     <string name="detected_color">Detected Color</string>
     <string name="detected_color_unknown">Detected Color: Unknown</string>
+    <string name="capture_image">Capture Image</string>
+    <string name="view_matching_colors">View Matching Colors</string>
+    <string name="color">Color</string>
+    <string name="select_image_from_gallery">Select Image from Gallery</string>
+    <string name="select_image_from_gallery2">Select Image from Gallery</string>
+    <string name="detected_color_unknown2">Detected Color: Unknown</string>
+    <string name="flash_off">Flash Off</string>
 </resources>

@@ -2,22 +2,30 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/main_layout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".MainActivity">
 
     <FrameLayout
-        android:id="@+id/main"
+        android:id="@+id/main_frame"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        tools:ignore="DuplicateIds">
+        android:layout_height="match_parent">
 
         <!-- Preview View -->
         <androidx.camera.view.PreviewView
             android:id="@+id/view_finder"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
+
+        <!-- Selected Image Preview -->
+        <ImageView
+            android:id="@+id/selected_image_view"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            />
 
         <!-- Center Cursor -->
         <View
@@ -28,19 +36,62 @@
             android:background="@drawable/cursor_circle"
             android:alpha="0.7" />
 
-        <!-- TextView to Display Color Name -->
-        <TextView
-            android:id="@+id/color_text"
+        <!-- Detected Color Layout -->
+        <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
             android:layout_gravity="top|center_horizontal"
-            android:layout_marginTop="20dp"
-            android:text="Detected Color: Unknown"
-            android:textSize="18sp"
-            android:textColor="@android:color/white"
-            android:background="@android:color/black"
-            android:padding="8dp" />
-    </FrameLayout>
+            android:layout_marginTop="20dp">
 
+            <Button
+                android:id="@+id/flash_toggle_button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/flash_off"
+                android:layout_marginTop="16dp"
+                android:layout_gravity="center_horizontal"/>
+
+            <TextView
+                android:id="@+id/color_text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/detected_color_unknown2"
+                android:textSize="18sp"
+                android:textColor="@android:color/white"
+                android:background="@android:color/black"
+                android:padding="8dp" />
+
+            <View
+                android:id="@+id/color_box"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="8dp"
+                android:background="@android:color/darker_gray" />
+        </LinearLayout>
+
+        <!-- RecyclerView for matching colors -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/matching_colors_recycler"
+            android:layout_width="match_parent"
+            android:layout_height="125dp"
+            android:visibility="visible"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="100dp"
+            android:orientation="horizontal"
+            android:padding="12dp"
+            tools:listitem="@layout/item_color" />
+
+        <!-- Select Image Button -->
+        <Button
+            android:id="@+id/select_image_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/select_image_from_gallery2"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:layout_marginEnd="16dp" />
+    </FrameLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
